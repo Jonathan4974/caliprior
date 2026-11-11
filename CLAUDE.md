@@ -102,6 +102,8 @@ The following documents are maintained during the current research takeover:
 
 `docs/EXPERIMENT_LOG.md` records experiments performed during the current work, including commit, configuration, command, dataset, result, and notable observations.
 
+`docs/ENVIRONMENT_FIX.md` records what was changed to make the inherited project run on this machine (package versions chosen and why, machine-specific fixes, hardware limits).
+
 Do not overwrite inherited documentation merely to make it agree with the current audit.
 
 If an inherited document becomes factually obsolete, record the discrepancy in `docs/AUDIT.md` or the appropriate current documentation before deciding whether the inherited document itself should be revised.
