@@ -1,7 +1,26 @@
-# CPU virtualenv for cache building and analysis (no CUDA needed).
-#   python -m venv .venv && . .venv/bin/activate
-#   pip install -r requirements/requirements-analysis.txt
-numpy>=1.24
-opencv-python>=4.8
-matplotlib>=3.7
-pyyaml>=6.0
+# Teacher / analysis virtualenv (`.venv`, "PY_CPU" in the scripts).
+#
+# NOT CPU-only: code/build_*_cache.py run the depth models on a CUDA GPU.
+# The SLAM runs use the separate `hislam2` conda env (torch 2.1.2); do NOT
+# merge the two (see docs/SETUP.md section 2).
+--extra-index-url https://download.pytorch.org/whl/cu118
+torch==2.5.1+cu118
+torchvision==0.20.1+cu118
+torchaudio==2.5.1+cu118
+numpy==2.4.6
+matplotlib==3.11.2
+pyyaml==6.0.3
+pillow==13.0.0
+scipy==1.17.1
+opencv-python-headless==4.10.0.84
+mapanything @ git+https://github.com/facebookresearch/map-anything.git@3d10cf7a3016fc0f9bb13a071ee66c47b10be0d9
+uniception==0.1.7
+rerun-sdk==0.24.1
+transformers==4.57.6
+huggingface_hub==0.36.2
+tokenizers==0.22.2
+safetensors==0.8.0
+timm==1.0.31
+depth-anything-3 @ git+https://github.com/Nik-V9/depth-anything-3.git@b9db14819609697ac722e6dd7050bd9b6026216c
+addict==2.4.0
+xformers==0.0.29.post1
