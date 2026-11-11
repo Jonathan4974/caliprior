@@ -32,11 +32,11 @@ scripts/       end-to-end pipeline and smoke test
 ```bash
 source setup.sh          # exports PROJECT_ROOT, HISLAM2_ROOT, ... (see docs/SETUP.md)
 bash scripts/smoke_test.sh
-bash scripts/run_pipeline.sh MH_01_easy   # minimal end-to-end, needs GPU
+bash scripts/run_pipeline.sh MH_01_easy   # end-to-end for one sequence, needs a GPU and all datasets
 ```
 
-Full installation (HI-SLAM2 backend at the pinned commit, conda + CPU envs,
-CUDA extensions) is in `docs/SETUP.md`. Dataset layout is in
+Full installation (HI-SLAM2 backend at the pinned commit, conda + GPU envs,
+CUDA extensions, Omnidata checkpoints) is in `docs/SETUP.md`. Dataset layout is in
 `docs/DATASETS.md`; the exact command behind every result is in `docs/RUNS.md`;
 the result-to-script mapping is in `docs/REPRO_INDEX.md`.
 

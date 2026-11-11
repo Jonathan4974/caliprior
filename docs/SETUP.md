@@ -1,7 +1,7 @@
 # Setup
 
 Tested on Linux with an NVIDIA GPU (CUDA 11.8). Three pieces are needed: the
-HI-SLAM2 backend, a Python environment for the SLAM runs, and a CPU environment
+HI-SLAM2 backend, a Python environment for the SLAM runs, and a GPU environment
 for cache building and analysis.
 
 ## 1. HI-SLAM2 backend
@@ -26,21 +26,39 @@ pip install -r /path/to/caliprior/requirements/requirements-hislam2.txt --no-bui
 The `setup.py` extensions (`droid_backends`, `lietorch_backends`) have no rpath,
 so add the torch library directory to `LD_LIBRARY_PATH` (see
 `configs/env_setup.sh`). Rebuild the extensions with `python setup.py build` and
-copy the resulting `.so` from `build/lib.*` into `site-packages` by hand; do
-**not** `pip install` them, because pip reuses its wheel cache and can keep
-stale-architecture builds.
-
-## 2. CPU environment (cache building / analysis)
+copy the resulting `.so` files and the `lietorch` package from `build/lib.*` into
+`site-packages` by hand; do **not** `pip install` them, because pip reuses its
+wheel cache and can keep stale-architecture builds.
 
 ```bash
-python -m venv "$VENV_ROOT"
+SP="$CONDA_ROOT/envs/hislam2/lib/python3.11/site-packages"
+cp build/lib.*/*.so "$SP"/
+cp -r build/lib.*/lietorch "$SP"/lietorch
+```
+
+Download the Omnidata checkpoints into the HI-SLAM2 checkout:
+
+```bash
+cd "$HISLAM2_ROOT"
+wget https://zenodo.org/records/10447888/files/omnidata_dpt_depth_v2.ckpt  -P pretrained_models
+wget https://zenodo.org/records/10447888/files/omnidata_dpt_normal_v2.ckpt -P pretrained_models
+```
+
+## 2. GPU environment (cache building / analysis)
+
+```bash
+python3.11 -m venv "$VENV_ROOT"
 . "$VENV_ROOT/bin/activate"
 pip install -r requirements/requirements-analysis.txt
+
+# depth_anything_3 pulls in opencv-python; keep only the pinned headless build
+pip uninstall -y opencv-python opencv-python-headless
+pip install opencv-python-headless==4.10.0.84
 ```
 
 Cache building additionally needs the depth-model packages
-(`mapanything`, `transformers` for DA-V2, `depth_anything_3`) and a GPU; see
-`docs/UPSTREAM.md`.
+(`mapanything`, `transformers` for DA-V2, `depth_anything_3`), all listed in the
+requirements file, and a GPU; see `docs/UPSTREAM.md`.
 
 ## 3. Configure paths
 
