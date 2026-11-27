@@ -1,0 +1,6 @@
+- [x] Compare CLAUDE.md with the suggestion in the GPT chat
+- [x] Check the content of AUDIT.md
+- [ ] run smoke test and write first EXPERIMENT_LOG.md
+- [ ] read the 8-pages paper
+- [ ] use claude to run the audit and log the result
+
